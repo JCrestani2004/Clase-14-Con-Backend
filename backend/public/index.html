@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - Videojuegos Backend</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        .endpoint {
+            background: #f7fafc;
+            border-left: 5px solid #4299e1;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .endpoint:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .method {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .get { background: #48bb78; }
+        .path {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4em;
+            color: #2d3748;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        .description {
+            color: #4a5568;
+            font-size: 1.1em;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        .response-example {
+            background: #edf2f7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin: 5px 5px 0 0;
+        }
+        .success { background: #c6f6d5; color: #22543d; }
+        .error { background: #fed7d7; color: #742a2a; }
+        .base-url {
+            background: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+        }
+        footer {
+            text-align: center;
+            color: #a0aec0;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🕹️ API Videojuegos Backend</h1>
+        <p class="subtitle">Documentación completa de todas las rutas disponibles</p>
+        
+        <div class="base-url">
+            <strong>Base URL:</strong> <br>
+            <code>http://localhost:3001</code>
+        </div>
+
+        <div class="endpoint">
+            <span class="method get">GET</span>
+            <div class="path">/</div>
+            <div class="description">
+                <strong>Estado del Servidor</strong><br>
+                Ruta de prueba para verificar que el servidor está funcionando correctamente.
+            </div>
+            <div>
+                <span class="status success">200 OK</span>
+            </div>
+            <div class="response-example">
+                ¡Servidor funcionando correctamente!
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method get">GET</span>
+            <div class="path">/generos</div>
+            <div class="description">
+                <strong>Lista de Géneros</strong><br>
+                Obtiene todos los géneros disponibles ordenados alfabéticamente por nombre.
+            </div>
+            <div>
+                <span class="status success">200 OK</span>
+                <span class="status error">500 Internal Server Error</span>
+            </div>
+            <div class="response-example">
+                <pre>[
+  {
+    "idgenero": 1,
+    "nombre": "Acción"
+  },
+  {
+    "idgenero": 2,
+    "nombre": "Aventura"
+  }
+]</pre>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method get">GET</span>
+            <div class="path">/plataformas</div>
+            <div class="description">
+                <strong>Lista de Plataformas</strong><br>
+                Obtiene todas las plataformas con su estado actual mediante JOIN con la tabla estatus.
+            </div>
+            <div>
+                <span class="status success">200 OK</span>
+                <span class="status error">500 Internal Server Error</span>
+            </div>
+            <div class="response-example">
+                <pre>[
+  {
+    "idplataforma": 1,
+    "nombre": "PlayStation 5",
+    "id_estatus": 1,
+    "estatus": "Activo"
+  }
+]</pre>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method get">GET</span>
+            <div class="path">/usuarios</div>
+            <div class="description">
+                <strong>Lista de Usuarios</strong><br>
+                Obtiene todos los usuarios registrados en el sistema.
+            </div>
+            <div>
+                <span class="status success">200 OK</span>
+                <span class="status error">500 Internal Server Error</span>
+            </div>
+            <div class="response-example">
+                <pre>[
+  {
+    "id": 1,
+    "nombre": "Juan Pérez",
+    "email": "juan@example.com"
+  }
+]</pre>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method get">GET</span>
+            <div class="path">/juegos</div>
+            <div class="description">
+                <strong>Lista Completa de Juegos</strong><br>
+                Obtiene todos los juegos con información de género y estado mediante JOINs con las tablas generos y estatus.
+            </div>
+            <div>
+                <span class="status success">200 OK</span>
+                <span class="status error">500 Internal Server Error</span>
+            </div>
+            <div class="response-example">
+                <pre>[
+  {
+    "idjuego": 1,
+    "nombre": "God of War Ragnarök",
+    "idgenero": 1,
+    "genero": "Acción",
+    "idestatus": 1,
+    "estatus": "Disponible"
+  }
+]</pre>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Desarrollado con ❤️ para la gestión de videojuegos | Servidor Node.js + Express + MySQL</p>
+        <p>Última actualización: Enero 2026</p>
+    </footer>
+</body>
+</html>
